@@ -1,0 +1,18 @@
+---
+import { statsContent } from '../config/content';
+---
+<section class="py-20 px-6 section-bg">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+    {statsContent.map(stat => (
+      <div class="bg-bg-secondary rounded-2xl p-8 text-center card-hover transition duration-300 border border-border/50">
+        <div class="text-5xl font-bold gradient-text mb-3">{stat.number}</div>
+        <div class="text-text-secondary">{stat.label}</div>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  .section-bg { background: radial-gradient(ellipse at 10% 90%, rgba(255, 107, 53, 0.03) 0%, transparent 40%), radial-gradient(ellipse at 90% 10%, rgba(247, 197, 159, 0.03) 0%, transparent 40%), #0a0a0f; }
+  .gradient-text { background: linear-gradient(135deg, #ff6b35 0%, #f7c59f 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(255, 107, 53, 0.1); }
+</style>

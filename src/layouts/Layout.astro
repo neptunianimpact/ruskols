@@ -1,0 +1,39 @@
+---
+import { siteConfig } from '../config/site';
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = siteConfig.title, description = siteConfig.description } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="keywords" content={siteConfig.keywords} />
+  <meta name="generator" content={Astro.generator} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={siteConfig.domain} />
+  <style is:global>
+    body { font-family: 'Inter', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif; background-color: #0a0a0f; color: #ffffff; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    html { scroll-behavior: smooth; }
+    ::selection { background-color: rgba(255, 107, 53, 0.3); color: #ffffff; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3a3a45; }
+  </style>
+</head>
+<body>
+  <slot />
+</body>
+</html>

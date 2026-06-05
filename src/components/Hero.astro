@@ -1,0 +1,86 @@
+---
+import { heroContent } from '../config/content';
+---
+<section class="hero-bg min-h-screen flex items-center justify-center pt-16 relative">
+  <div class="glow-orb glow-1"></div>
+  <div class="glow-orb glow-2"></div>
+  <div class="map-container">
+  <img src="/images/moscow.png" alt="Moscow" class="hero-bg-img" />
+  <div class="hero-bg-overlay"></div>
+  <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" class="hero-nodes">
+    <line class="connection-line" x1="500" y1="175" x2="313" y2="363"/>
+    <line class="connection-line" x1="500" y1="175" x2="500" y2="350"/>
+    <line class="connection-line" x1="500" y1="175" x2="388" y2="288"/>
+    <line class="connection-line" x1="500" y1="175" x2="650" y2="138"/>
+    <line class="connection-line" x1="500" y1="175" x2="850" y2="200"/>
+    <line class="connection-line" x1="313" y1="363" x2="500" y2="350"/>
+    <line class="connection-line" x1="388" y1="288" x2="650" y2="138"/>
+    
+    <circle class="node-ring" cx="500" cy="175" r="12"/>
+    <circle class="node-ring" cx="650" cy="138" r="10" style="animation-delay:0.5s"/>
+    <circle class="node-ring" cx="313" cy="363" r="10" style="animation-delay:1s"/>
+    <circle class="node-ring" cx="500" cy="350" r="10" style="animation-delay:1.5s"/>
+    <circle class="node-ring" cx="388" cy="288" r="10" style="animation-delay:2s"/>
+    <circle class="node-ring" cx="850" cy="200" r="10" style="animation-delay:2.5s"/>
+    
+    <circle class="city-node" cx="500" cy="175" r="8"/>
+    <circle class="city-node city-node-2" cx="650" cy="138" r="6"/>
+    <circle class="city-node city-node-3" cx="313" cy="363" r="6"/>
+    <circle class="city-node city-node-4" cx="500" cy="350" r="6"/>
+    <circle class="city-node city-node-5" cx="388" cy="288" r="6"/>
+    <circle class="city-node city-node-6" cx="850" cy="200" r="6"/>
+    
+    <text class="city-label" x="500" y="160" text-anchor="middle">莫斯科 Moscow</text>
+    <text class="city-label" x="650" y="123" font-size="9" text-anchor="middle">圣彼得堡</text>
+    <text class="city-label" x="313" y="348" font-size="9" text-anchor="middle">基辅 Kyiv</text>
+    <text class="city-label" x="500" y="335" font-size="9" text-anchor="middle">阿拉木图</text>
+    <text class="city-label" x="388" y="273" font-size="9" text-anchor="middle">明斯克</text>
+    <text class="city-label" x="850" y="185" font-size="9" text-anchor="middle">叶卡捷琳堡</text>
+  </svg>
+</div>
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+    <div class="inline-block px-4 py-1.5 rounded-full border border-accent/30 bg-accent/10 mb-8">
+      <span class="text-accent text-xs font-semibold tracking-widest uppercase">{heroContent.label}</span>
+    </div>
+    <h1 class="text-6xl md:text-7xl font-bold mb-6 tracking-tight">
+      <span class="text-white">{heroContent.title.charAt(0)}</span>
+      <span class="text-white">{heroContent.title.charAt(1)}</span>
+      <span class="text-white">{heroContent.title.charAt(2)}</span>
+    </h1>
+    <div class="gradient-line h-0.5 w-48 mx-auto mb-8 rounded-full"></div>
+    <p class="text-xl md:text-2xl text-text-secondary mb-4 max-w-2xl mx-auto leading-relaxed">{heroContent.subtitle}</p>
+    <p class="text-base text-text-secondary/70 mb-12 max-w-xl mx-auto">{heroContent.description}</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#contact" class="bg-accent text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition inline-flex items-center justify-center gap-2">
+        {heroContent.ctaPrimary}
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+      <a href="#services" class="border border-accent/50 bg-bg-secondary/80 backdrop-blur-sm text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent/20 hover:border-accent transition inline-flex items-center justify-center">
+        {heroContent.ctaSecondary}
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .hero-bg { background: linear-gradient(180deg, #0a0a0f 0%, #12121a 100%); position: relative; overflow: hidden; }
+  .map-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .hero-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
+  .hero-bg-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(10,10,15,0.7) 0%, rgba(10,10,15,0.3) 40%, rgba(10,10,15,0.7) 100%); z-index: 1; pointer-events: none; }
+  .hero-nodes { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; opacity: 0.6; }
+  
+  
+  .map-fill { fill: rgba(42, 42, 53, 0.15); stroke: none; stroke-width: 0; }
+  .city-node { fill: #ff6b35; filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.6)); animation: pulse 3s ease-in-out infinite; }
+  .city-node-2 { animation-delay: 0.5s; } .city-node-3 { animation-delay: 1s; } .city-node-4 { animation-delay: 1.5s; } .city-node-5 { animation-delay: 2s; } .city-node-6 { animation-delay: 2.5s; }
+  @keyframes pulse { 0%, 100% { opacity: 0.6; r: 6; } 50% { opacity: 1; r: 10; } }
+  .node-ring { fill: none; stroke: rgba(255, 107, 53, 0.3); stroke-width: 1; animation: ring-expand 3s ease-in-out infinite; }
+  @keyframes ring-expand { 0%, 100% { r: 8; opacity: 0.3; } 50% { r: 16; opacity: 0.1; } }
+  .connection-line { stroke: rgba(255, 107, 53, 0.35); stroke-width: 1.5; stroke-dasharray: 6, 4; animation: dash 6s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -100; } }
+  .city-label { fill: rgba(255, 107, 53, 0.7); font-size: 11px; font-family: 'Inter', sans-serif; font-weight: 500; }
+  .glow-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.12; pointer-events: none; }
+  .glow-1 { width: 400px; height: 400px; background: #ff6b35; top: 20%; left: 30%; animation: float-orb 10s ease-in-out infinite; }
+  .glow-2 { width: 300px; height: 300px; background: #f7c59f; bottom: 20%; right: 20%; animation: float-orb 12s ease-in-out infinite 2s; }
+  @keyframes float-orb { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(30px, -30px); } }
+  .gradient-line { background: linear-gradient(90deg, #ff6b35 0%, #f7c59f 100%); }
+</style>

@@ -1,0 +1,19 @@
+---
+import { siteConfig } from '../config/site';
+---
+<div class="wechat-modal" id="wechatModal" onclick="this.classList.remove('active')">
+  <div class="wechat-modal-content" onclick="event.stopPropagation()">
+    <div class="qr-placeholder">
+      <img src="/images/qr.png" alt="微信二维码" class="w-full h-full object-cover rounded-lg" />
+    </div>
+    <p class="text-white font-semibold mb-2">扫码添加俄星桥</p>
+    <p class="text-text-secondary text-sm">备注"俄星桥合作"</p>
+    <button class="mt-4 text-accent text-sm hover:underline" onclick="document.getElementById('wechatModal').classList.remove('active')">关闭</button>
+  </div>
+</div>
+<style>
+  .wechat-modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 100; align-items: center; justify-content: center; }
+  .wechat-modal.active { display: flex; }
+  .wechat-modal-content { background: #12121a; border: 1px solid #2a2a35; border-radius: 16px; padding: 32px; text-align: center; max-width: 320px; }
+  .qr-placeholder { width: 200px; height: 200px; background: #1e1e2a; border-radius: 12px; margin: 0 auto 16px; overflow: hidden; }
+</style>

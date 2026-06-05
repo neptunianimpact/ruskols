@@ -1,0 +1,34 @@
+---
+const steps = [
+  { week: 'Week 1', title: '需求对齐', desc: '厂商填需求表 → 30分钟诊断会 → 输出《KOL短名单+内容策略草案》', align: 'right' },
+  { week: 'Week 2', title: '签约与筹备', desc: '合同签署（中俄双语） → KOL确认档期 → 素材/Build交付', align: 'left' },
+  { week: 'Week 3-4', title: '内容上线', desc: '内容审核（仅合规，不改创作方向） → 定时发布 → 实时数据监控', align: 'right' },
+  { week: 'Week 5', title: '复盘交付', desc: '《效果报告》：曝光/互动/转化数据 + 内容素材包 + 二期建议', align: 'left' },
+];
+---
+
+<section id="process" class="py-20 px-6 section-bg-alt">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">14天怎么跑？</h2>
+    <div class="relative">
+      <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 timeline-line md:-translate-x-0.5"></div>
+      {steps.map((step, index) => (
+        <div class="relative flex items-start mb-12 md:mb-16 last:mb-0">
+          <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-accent border-4 border-bg-primary md:-translate-x-2 z-10"></div>
+          <div class={`ml-12 md:ml-0 md:w-1/2 ${step.align === 'right' ? 'md:pr-12 md:text-right' : 'md:pl-12 md:ml-auto'}`}>
+            <div class="bg-bg-secondary rounded-xl p-6 border border-border/50">
+              <div class="text-accent font-bold text-sm mb-1">{step.week}</div>
+              <h3 class="text-lg font-bold mb-2">{step.title}</h3>
+              <p class="text-text-secondary text-sm">{step.desc}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.section-bg-alt { background: radial-gradient(ellipse at 50% 50%, rgba(255, 107, 53, 0.02) 0%, transparent 50%), #12121a; }
+.timeline-line { background: linear-gradient(180deg, #ff6b35 0%, #2a2a35 100%); }
+</style>

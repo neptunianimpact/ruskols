@@ -1,0 +1,39 @@
+---
+import { pricingContent } from '../config/pricing';
+const checkIcon = '<svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+---
+<section class="py-20 px-6 section-bg">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">{pricingContent.title}</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {pricingContent.plans.map(plan => (
+        <div class={`bg-bg-secondary rounded-2xl p-8 card-hover transition duration-300 ${plan.recommended ? 'border-2 border-accent relative' : 'border border-border/50'}`}>
+          {plan.recommended && (
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+              <span class="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">★ 推荐</span>
+            </div>
+          )}
+          <div class="text-sm text-text-secondary mb-4">{plan.tag}</div>
+          <h3 class="text-2xl font-bold mb-2">{plan.name}</h3>
+          <div class="text-accent text-3xl font-bold mb-6">{plan.price}</div>
+          <ul class="space-y-3 text-text-secondary text-sm mb-8">
+            {plan.features.map(feature => (
+              <li class="flex items-start gap-2">
+                <Fragment set:html={checkIcon} />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <div class="text-text-secondary text-sm mb-6">{plan.period}</div>
+          <button class={`w-full py-3 rounded-lg transition ${plan.recommended ? 'bg-accent text-white hover:opacity-90' : 'border border-border text-white hover:border-accent/50'}`}>
+            {plan.cta}
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .section-bg { background: radial-gradient(ellipse at 10% 90%, rgba(255, 107, 53, 0.03) 0%, transparent 40%), radial-gradient(ellipse at 90% 10%, rgba(247, 197, 159, 0.03) 0%, transparent 40%), #0a0a0f; }
+  .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(255, 107, 53, 0.1); }
+</style>
